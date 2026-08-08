@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Diksha Unavane · AI Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.0/dist/lenis.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F5F5CC;
+      color: #1e1a2b;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F5CC; }
+    ::-webkit-scrollbar-thumb { background: #2F4F47; border-radius: 20px; }
+
+    .glass {
+      background: rgba(245, 245, 204, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(47, 79, 71, 0.10);
+      border-radius: 36px;
+      box-shadow: 0 15px 40px -12px rgba(47, 79, 71, 0.08);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .glass:hover {
+      box-shadow: 0 25px 50px -16px rgba(47, 79, 71, 0.16);
+    }
+
+    .project-card {
+      background: rgba(245, 245, 204, 0.50);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(47, 79, 71, 0.08);
+      border-radius: 28px;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.015);
+      border-color: #2F4F47;
+      box-shadow: 0 30px 50px -20px #2F4F4755;
+    }
+    .project-img {
+      height: 190px;
+      background: linear-gradient(135deg, #A0C8F5, #9FC0D8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: #2F4F47;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: transform 0.6s ease;
+    }
+    .project-card:hover .project-img {
+      transform: scale(1.04);
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7D8F9F, #2F4F47);
+      border: 4px solid white;
+      box-shadow: 0 15px 35px -10px #2F4F4788;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      color: white;
+      margin: 0 auto 1.2rem;
+      transition: transform 0.5s ease;
+    }
+    .profile-pic:hover {
+      transform: scale(1.04) rotate(-2deg);
+    }
+
+    .magnetic-btn {
+      transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      background: #2F4F47;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 24px -6px #2F4F4766;
+      position: relative;
+      overflow: hidden;
+    }
+    .magnetic-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .magnetic-btn:hover::after {
+      opacity: 1;
+    }
+    .magnetic-btn:hover {
+      transform: scale(1.04) translateY(-3px);
+      box-shadow: 0 14px 32px -8px #2F4F47aa;
+      background: #1f3a33;
+    }
+    .magnetic-btn-outline {
+      background: transparent;
+      border: 1.5px solid #2F4F47;
+      color: #1e2d35;
+      box-shadow: none;
+    }
+    .magnetic-btn-outline:hover {
+      background: #2F4F4710;
+      box-shadow: 0 8px 20px -10px #2F4F4766;
+    }
+
+    .timeline-dot {
+      width: 16px; height: 16px;
+      background: #2F4F47;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px #F5F5CC;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    .timeline-dot:hover {
+      transform: scale(1.3);
+      box-shadow: 0 0 0 8px #A0C8F5;
+    }
+
+    .skill-pill {
+      background: rgba(47, 79, 71, 0.06);
+      border: 1px solid rgba(47, 79, 71, 0.08);
+      border-radius: 40px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: default;
+      backdrop-filter: blur(4px);
+    }
+    .skill-pill:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: #2F4F47;
+      background: rgba(47, 79, 71, 0.10);
+      box-shadow: 0 8px 24px -12px #2F4F4766;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(47, 79, 71, 0.08);
+      border-radius: 24px;
+      padding: 1.4rem 0.8rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .stat-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: #2F4F47;
+      box-shadow: 0 12px 30px -12px #2F4F4733;
+    }
+
+    .achieve-card, .cert-card {
+      background: rgba(245, 245, 204, 0.35);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(47, 79, 71, 0.08);
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .achieve-card:hover, .cert-card:hover {
+      border-color: #2F4F47;
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 30px -12px #2F4F4755;
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(135deg, #A0C8F5, #9FC0D8);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2F4F47;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.5s ease;
+    }
+    .achieve-card:hover .img-placeholder,
+    .cert-card:hover .img-placeholder {
+      transform: scale(1.04);
+    }
+
+    .cursor-glow {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(47, 79, 71, 0.05) 0%, transparent 70%);
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      mix-blend-mode: multiply;
+      transition: opacity 0.3s;
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 30% 30%, #F5F5CC 0%, #e8e8c0 50%, #dcdcb5 100%);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #2F4F47;
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background: rgba(47, 79, 71, 0.08);
+      color: #1f3a33;
+    }
+
+    @media (max-width: 640px) {
+      .profile-pic { width: 120px; height: 120px; font-size: 3.2rem; }
+    }
+    /* Add this to your style section for better image fitting */
+    .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* or contain */
+    transition: transform 0.5s ease;
+    }
+
+    .gallery-img:hover {
+    transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ===== NAV BAR (only Home, About, Skills, Certifications, Gallery + Download Resume) ===== -->
+  <nav class="fixed top-0 left-0 w-full z-50 py-3 px-6 glass border-b border-[#2F4F47]/10 flex flex-wrap items-center justify-center md:justify-between gap-2">
+    <span class="font-bold text-[#2F4F47] text-xl tracking-tight">DU</span>
+    <div class="flex flex-wrap items-center gap-1 md:gap-2 text-sm font-medium text-[#2F4F47]">
+      <button class="nav-btn" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</button>
+      <button class="nav-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</button>
+      <button class="nav-btn" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</button>
+      <button class="nav-btn" onclick="document.getElementById('certifications').scrollIntoView({behavior:'smooth'})">Certifications</button>
+      <button class="nav-btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">Gallery</button>
+     <a href="D:\Diksha's Portfolio\Diksha_Unavane_Resum.pdf" download class="magnetic-btn text-sm px-4 py-2 bg-[#2F4F47] text-white rounded-full font-semibold shadow-md shadow-[#2F4F47]/30 hover:bg-[#1f3a33] transition ml-1">
+  Download Resume
+</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden hero-gradient px-6 pt-28 pb-16">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="w-[240px] h-[240px] rounded-full border-4 border-white shadow-2xl mx-auto mb-6 overflow-hidden">
+  <img src="D:\Diksha's Portfolio\images\profile.png" alt="Diksha Unavane" class="w-full h-full object-cover" />
+</div>
+      <div class="inline-block mb-5 px-6 py-2 rounded-full glass text-sm font-semibold text-[#2F4F47] tracking-wide">AI ENGINEER · INNOVATOR</div>
+      <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[1.1]">
+        <span class="bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Diksha</span>
+        <span class="text-[#1e2d35]">Unavane</span>
+      </h1>
+      <div class="mt-5 h-14 flex items-center justify-center gap-2 text-xl sm:text-3xl font-light text-[#1e2d35]">
+        <span class="inline-block text-[#2F4F47]">✦</span>
+        <span id="typingText" class="border-r-2 border-[#2F4F47] pr-1 font-medium"></span>
+      </div>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <button class="magnetic-btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button>
+        <button class="magnetic-btn magnetic-btn-outline" onclick="document.getElementById('education').scrollIntoView({behavior:'smooth'})">Education</button>
+        <button class="magnetic-btn magnetic-btn-outline" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Internship</button>
+        <button class="magnetic-btn magnetic-btn-outline" onclick="document.getElementById('achievements').scrollIntoView({behavior:'smooth'})">Achievements</button>
+        <button class="magnetic-btn magnetic-btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+      </div>
+      <div class="mt-14 flex justify-center gap-8 text-2xl text-[#2F4F47]">
+        <a href="https://www.linkedin.com/in/diksha-unavane-13a814283/" target="_blank" class="hover:text-[#7D8F9F] transition">in</a>
+        <a href="https://github.com/DikshaUnavane" class="hover:text-[#7D8F9F] transition">gh</a>
+        <a href="mailto:dikshaunavane2006@gmail.com" class="hover:text-[#7D8F9F] transition">✉</a>
+      </div>
+      <div class="mt-12 animate-bounce text-[#2F4F47]/60 text-sm font-medium">scroll down</div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="glass p-10 md:p-16">
+      <h2 class="text-4xl font-bold mb-6 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">About Me</h2>
+      <p class="text-[#1e2d35] text-lg leading-relaxed max-w-4xl">
+        I am a final-year B.Tech student in Artificial Intelligence & Data Science with a deep passion for building intelligent systems that solve real-world challenges. 
+        My expertise spans machine learning, deep learning, and full-stack development, with a strong focus on creating scalable, impact-driven solutions. 
+        I thrive at the intersection of research and engineering, constantly exploring new frontiers in AI — from computer vision and NLP to generative models and autonomous systems. 
+        With hands-on experience in both backend development and AI model integration, I bridge the gap between cutting-edge research and production-ready applications. 
+        I am driven by curiosity, collaboration, and a commitment to using technology for social good.
+      </p>
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+        <div class="stat-card"><span class="block text-[#2F4F47] text-2xl">🎓</span> B.Tech AI&DS · 8.61</div>
+        <div class="stat-card"><span class="block text-[#2F4F47] text-2xl">⚡</span> 7+ Projects</div>
+        <div class="stat-card"><span class="block text-[#2F4F47] text-2xl">🏆</span> Winner · Avishkar</div>
+        <div class="stat-card"><span class="block text-[#2F4F47] text-2xl">🧠</span> ML · Deep Learning</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education" class="py-24 px-6 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Education</h2>
+    <div class="space-y-6">
+      <div class="flex gap-6 items-start glass p-6 rounded-3xl cursor-pointer" onclick="this.scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="timeline-dot mt-1"></div>
+        <div><h3 class="text-xl font-semibold text-[#1e2d35]">B.Tech Artificial Intelligence & Data Science</h3><p class="text-[#2F4F47]/80">K.K.Wagh Institute of Engineering Education and Research, Nashik · 2023-2027 · CGPA: 8.61</p><p class="text-[#2d3f47] mt-1">Specialization: Deep Learning, Natural Language Processing, Computer Vision</p></div>
+      </div>
+      <div class="flex gap-6 items-start glass p-6 rounded-3xl cursor-pointer" onclick="this.scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="timeline-dot mt-1"></div>
+        <div><h3 class="text-xl font-semibold text-[#1e2d35]">Diploma in Artificial Intelligence & Machine Learning</h3><p class="text-[#2F4F47]/80">K.K.Wagh Polytechnic · 2020-2023 · Score: 87.11%</p><p class="text-[#2d3f47] mt-1">Core: Machine Learning, Data Science, Python Programming</p></div>
+      </div>
+      <div class="flex gap-6 items-start glass p-6 rounded-3xl cursor-pointer" onclick="this.scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="timeline-dot mt-1"></div>
+        <div><h3 class="text-xl font-semibold text-[#1e2d35]">Secondary School Certificate (SSC)</h3><p class="text-[#2F4F47]/80">Dr. Shalinitai Borse School · Score: 84.2%</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERNSHIP ===== -->
+  <section id="experience" class="py-24 px-6 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Internships</h2>
+    <div class="space-y-8">
+      <div class="glass p-8 rounded-3xl cursor-pointer" onclick="this.scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="flex flex-wrap gap-5 items-start">
+          <div class="w-14 h-14 bg-[#2F4F47]/15 rounded-full flex items-center justify-center text-2xl">DS</div>
+          <div><h3 class="text-xl font-semibold text-[#1e2d35]">Data Science Intern</h3><p class="text-[#2F4F47]/80">Sumago Infotech Pvt. Ltd. · March 2026 – April 2026</p>
+            <ul class="list-disc list-inside text-[#1e2d35] mt-3 space-y-2">
+              <li>Designed and deployed CNN-based image classification models using TensorFlow, achieving 92% validation accuracy through systematic hyperparameter tuning and data augmentation.</li>
+              <li>Built end-to-end ML pipelines for data preprocessing, feature engineering, and model evaluation, reducing inference latency by 30%.</li>
+              <li>Collaborated with cross-functional teams to integrate AI solutions into existing product workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="glass p-8 rounded-3xl cursor-pointer" onclick="this.scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="flex flex-wrap gap-5 items-start">
+          <div class="w-14 h-14 bg-[#2F4F47]/15 rounded-full flex items-center justify-center text-2xl">FS</div>
+          <div><h3 class="text-xl font-semibold text-[#1e2d35]">Full Stack Development Intern</h3><p class="text-[#2F4F47]/80">Sumago Infotech Pvt. Ltd. · June 2023 – July 2023</p>
+            <ul class="list-disc list-inside text-[#1e2d35] mt-3 space-y-2">
+              <li>Developed responsive web applications using Django framework, HTML5, CSS3, JavaScript, and MySQL, delivering 5+ client-facing modules.</li>
+              <li>Implemented RESTful APIs for seamless data integration, reducing page load times by 40%.</li>
+              <li>Optimized database queries and implemented caching strategies, improving application performance by 25%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEADERSHIP ===== -->
+  <section id="responsibility" class="py-12 px-6 max-w-6xl mx-auto">
+    <div class="glass p-8 rounded-3xl">
+      <h3 class="text-2xl font-bold text-[#1e2d35] mb-4">Leadership & Responsibility</h3>
+      <ul class="list-disc list-inside text-[#1e2d35] space-y-2">
+        <li>NSS Team Coordinator – Organized NSS Winter Camp, KKWIEER (2025), leading a team of 50+ volunteers for community outreach programs.</li>
+        <li>E-Yantran Volunteer – CSI Committee, KKWIEER (2024), contributing to technical event management and workshop coordination.</li>
+        <li>Student Mentor – Polytechnic Induction Program, guiding 30+ junior students through academic and career planning.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="py-24 px-6 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Technical Skills</h2>
+    <div class="flex flex-wrap gap-3 justify-center" id="skillsContainer">
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Java</span>
+      <span class="skill-pill">JavaScript</span>
+      
+      <span class="skill-pill">SQL</span>
+      <span class="skill-pill">HTML5</span>
+      <span class="skill-pill">CSS3</span>
+      <span class="skill-pill">React</span>
+      
+      <span class="skill-pill">Django</span>
+      <span class="skill-pill">Flask</span>
+      <span class="skill-pill">TensorFlow</span>
+      <span class="skill-pill">PyTorch</span>
+      <span class="skill-pill">OpenCV</span>
+      <span class="skill-pill">NLP</span>
+      <span class="skill-pill">LLMs</span>
+      <span class="skill-pill">Gemini API</span>
+      <span class="skill-pill">MongoDB</span>
+      <span class="skill-pill">MySQL</span>
+      
+      <span class="skill-pill">Git</span>
+      
+      <span class="skill-pill">AWS</span>
+      
+      <span class="skill-pill">Linux</span>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+  <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Projects</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <!-- Janseva Kiosk -->
+    <div class="project-card" onclick="window.open('https://github.com/dikshaunavane/janseva-kiosk', '_blank')">
+      <div class="w-full h-[200px] rounded-t-2xl overflow-hidden bg-white/20">
+        <img src="images/janseva.jfif" alt="Janseva Kiosk System" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-[#1e2d35] text-lg">Janseva Kiosk System</h3>
+        <p class="text-[#2F4F47]/80 text-sm leading-relaxed">A comprehensive government utility kiosk platform built with Django and MySQL. Features include citizen service portals, document verification, and real-time application tracking with role-based access control.</p>
+        <div class="flex gap-2 mt-3 text-xs font-medium text-[#2F4F47]"><span>Django</span><span>·</span><span>MySQL</span><span>·</span><span>Bootstrap</span></div>
+      </div>
+    </div>
+
+    <!-- KrushiFriendly -->
+    <div class="project-card" onclick="window.open('https://github.com/dikshaunavane/krushifriendly', '_blank')">
+      <div class="w-full h-[200px] rounded-t-2xl overflow-hidden bg-white/20">
+        <img src="images/logo.jpg" alt="KrushiFriendly" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-[#1e2d35] text-lg">KrushiFriendly</h3>
+        <p class="text-[#2F4F47]/80 text-sm leading-relaxed">AI-driven agricultural equipment rental platform integrating computer vision for equipment condition assessment. Built with Django backend, real-time availability tracking, and ML-based pricing optimization.</p>
+        <div class="flex gap-2 mt-3 text-xs font-medium text-[#2F4F47]"><span>Django</span><span>·</span><span>OpenCV</span><span>·</span><span>ML</span></div>
+      </div>
+    </div>
+
+    <!-- Anjaneya Chatbot -->
+    <div class="project-card" onclick="window.open('https://github.com/dikshaunavane/anjaneya-chatbot', '_blank')">
+      <div class="w-full h-[200px] rounded-t-2xl overflow-hidden bg-white/20">
+        <img src="images/logo3.png" alt="Anjaneya Chatbot" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-[#1e2d35] text-lg">Anjaneya Travel Chatbot</h3>
+        <p class="text-[#2F4F47]/80 text-sm leading-relaxed">Intelligent travel assistant combining ML-based intent recognition with Google Maps API for real-time route planning. Features natural language understanding, itinerary generation, and location-based recommendations.</p>
+        <div class="flex gap-2 mt-3 text-xs font-medium text-[#2F4F47]"><span>ML</span><span>·</span><span>Google Maps API</span><span>·</span><span>Flask</span></div>
+      </div>
+  
+
+  </div>
+</section>
+
+
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements" class="py-24 px-6 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Achievements</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\avishkar.jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]">Winner · Avishkar Project Competition (College Level, 2025)</p></div>
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\avishkar2.jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]">Winner · Avishkar Project Competition (Zonal Level, Nashik, 2025)</p></div>
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\avcoe.jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]">Top Performer · National Level Hackathon (AVCOE, Sangamner, 2025)</p></div>
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\avcoee.jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]"></p></div>
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\pandharpur.jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]">SKNSCOE, Pandharpur</p></div>
+      <div class="achieve-card"> <img src="D:\Diksha's Portfolio\images\pandharpur (2).jpg" alt="Avishkar College Level Winner" class="w-full h-[110px] object-cover rounded-2xl" /><p class="text-sm font-medium text-[#1e2d35]"></p></div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section id="certifications" class="py-24 px-6 max-w-6xl mx-auto">
+  <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Certifications</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <!-- Synergy 2025 -->
+    <div class="cert-card">
+      <div class="w-full h-[130px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10">
+        <img src="images/synergy.jpg" alt="Synergy Certificate" class="w-full h-full object-contain p-2" />
+      </div>
+      <p class="text-sm font-medium text-[#1e2d35] mt-3">Synergy, 2025</p>
+    </div>
+
+    <!-- Avishkar Zonal Level 2025 -->
+    <div class="cert-card">
+      <div class="w-full h-[130px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10">
+        <img src="images/avi.jpg" alt="Avishkar Zonal Level Certificate" class="w-full h-full object-contain p-2" />
+      </div>
+      <p class="text-sm font-medium text-[#1e2d35] mt-3">Zonal Level, Avishkar, 2025</p>
+    </div>
+
+    <!-- Top Performer AVCOE 2024 -->
+    <div class="cert-card">
+      <div class="w-full h-[130px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10">
+        <img src="images/avc.jpg" alt="Top Performer Certificate" class="w-full h-full object-contain p-2" />
+      </div>
+      <p class="text-sm font-medium text-[#1e2d35] mt-3">Top Performer, AVCOE, 2024</p>
+    </div>
+
+    <!-- Data Science Internship -->
+    <div class="cert-card">
+      <div class="w-full h-[130px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10">
+        <img src="images/internship.jpg" alt="Data Science Internship Certificate" class="w-full h-full object-contain p-2" />
+      </div>
+      <p class="text-sm font-medium text-[#1e2d35] mt-3">Data Science Internship</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="py-24 px-6 max-w-4xl mx-auto">
+  <h2 class="text-4xl font-bold mb-12 bg-gradient-to-r from-[#2F4F47] to-[#7D8F9F] bg-clip-text text-transparent">Co-Curricular & Gallery</h2>
+  <div class="glass p-6 rounded-3xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      
+      <!-- Co-Curricular 1 -->
+      <div class="group">
+        <div class="w-full h-[260px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10 group-hover:border-[#2F4F47] transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#2F4F47]/20">
+          <img src="D:\Diksha's Portfolio\images\solo (1).jpg" alt="Co-Curricular Activity 1" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        </div>
+        <p class="text-sm font-medium text-[#1e2d35] mt-3 text-center">
+      </div>
+
+      <!-- Co-Curricular 2 - Shows top part -->
+      <div class="group">
+        <div class="w-full h-[260px] rounded-2xl overflow-hidden bg-white/20 border border-[#2F4F47]/10 group-hover:border-[#2F4F47] transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#2F4F47]/20">
+          <img src="D:\Diksha's Portfolio\images\solo (2).jpg" alt="Co-Curricular Activity 2" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        </div>
+        <p class="text-sm font-medium text-[#1e2d35] mt-3 text-center">
+      </div>
+
+    </div>
+    <p class="text-xs text-[#2F4F47]/70 mt-4 text-center">leadership · technical events · community service</p>
+  </div>
+</section>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
+    <div class="glass p-10 rounded-3xl">
+      <h2 class="text-4xl font-bold mb-6 text-[#1e2d35]">Get in Touch</h2>
+      <div class="mb-6 text-[#1e2d35] space-y-2">
+        <p>📞 +91 7414919030</p>
+        <p>📧 dikshaunavane2006@gmail.com</p>
+        <p>📍 Nashik, Maharashtra, India</p>
+        <p>🔗 <a href="https://www.linkedin.com/in/diksha-unavane-13a814283/" target="_blank" class="text-[#2F4F47] underline hover:text-[#7D8F9F]">linkedin.com/in/diksha-unavane</a></p>
+      </div>
+      <form id="contactForm" class="space-y-6">
+        <input type="text" placeholder="Your Name" class="w-full bg-white/50 border border-[#2F4F47]/30 rounded-2xl p-4 text-[#1e2d35] placeholder-[#2F4F47]/60 focus:outline-none focus:border-[#2F4F47] transition" />
+        <input type="email" placeholder="Email Address" class="w-full bg-white/50 border border-[#2F4F47]/30 rounded-2xl p-4 text-[#1e2d35] placeholder-[#2F4F47]/60 focus:outline-none focus:border-[#2F4F47] transition" />
+        <textarea rows="5" placeholder="Your Message" class="w-full bg-white/50 border border-[#2F4F47]/30 rounded-2xl p-4 text-[#1e2d35] placeholder-[#2F4F47]/60 focus:outline-none focus:border-[#2F4F47] transition"></textarea>
+        <button type="submit" class="w-full py-4 bg-[#2F4F47] rounded-2xl font-semibold text-white hover:bg-[#1f3a33] transition shadow-lg shadow-[#2F4F47]/20">Send Message</button>
+      </form>
+      <div class="flex justify-center gap-8 mt-8 text-2xl text-[#2F4F47]">
+        <a href="https://www.linkedin.com/in/diksha-unavane-13a814283/" target="_blank" class="hover:text-[#7D8F9F] transition">in</a>
+        <a href="https://github.com/DikshaUnavane" class="hover:text-[#7D8F9F] transition">gh</a>
+        <a href="mailto:dikshaunavane2006@gmail.com" class="hover:text-[#7D8F9F] transition">✉</a>
+        <a href="tel:+917414919030" class="hover:text-[#7D8F9F] transition">📞</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-[#2F4F47]/70 text-sm border-t border-[#2F4F47]/20">
+    © 2026 Diksha Unavane · dikshaunavane2006@gmail.com · +91 7414919030
+  </footer>
+
+  <script>
+    const lenis = new Lenis({ duration: 1.0, smoothWheel: true });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    const phrases = ['ML Enthusiast', 'Problem Solver', 'Quick Learner', 'AI Explorer', 'Innovation Driver'];
+    let idx = 0, charIdx = 0, isDeleting = false;
+    const el = document.getElementById('typingText');
+    function type() {
+      const current = phrases[idx];
+      if (!isDeleting) {
+        el.textContent = current.substring(0, charIdx++);
+        if (charIdx > current.length) { isDeleting = true; setTimeout(type, 1500); return; }
+        setTimeout(type, 60);
+      } else {
+        el.textContent = current.substring(0, charIdx--);
+        if (charIdx < 0) { isDeleting = false; idx = (idx+1)%phrases.length; charIdx=0; setTimeout(type, 300); return; }
+        setTimeout(type, 30);
+      }
+    }
+    type();
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.glass, .project-card, .achieve-card, .cert-card, .stat-card, .skill-pill').forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: { trigger: el, toggleActions: 'play none none none', start: 'top 90%' },
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        delay: i * 0.04,
+        ease: 'power2.out'
+      });
+    });
+
+    document.querySelectorAll('.magnetic-btn, .magnetic-btn-outline').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        btn.style.transform = `translate(${x*8}px, ${y*6}px) scale(1.02)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0,0) scale(1)';
+      });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message sent successfully! (EmailJS integration ready)');
+    });
+
+    console.log('✨ Portfolio optimized — Diksha Unavane');
+  </script>
+</body>
+</html>
